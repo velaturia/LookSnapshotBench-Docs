@@ -5,7 +5,7 @@
 <h1 align="center">Look Snapshot Bench — User Guide</h1>
 
 <p align="center">
-  <strong>Fast lighting looks, hover-preview film colors &amp; <code>.cube</code> LUTs, and side-by-side comparison for Unreal Engine.</strong><br/>
+  <strong>Compare lighting moods, film grades &amp; <code>.cube</code> LUTs on locked cameras inside the Unreal Engine Level Editor.</strong><br/>
   Unreal Engine 5.8 &amp; 5.9 (Win64 · Editor-Only) · Works in Blueprint &amp; C++ Projects<br/>
   <a href="MANUAL_ZH.md">中文使用手册</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
@@ -14,12 +14,12 @@
 
 ---
 
-### Relax — You Can't Break Your Level
+### What This Plugin Modifies (Clear Boundaries Up Front)
 
-Before you click anything, three promises so you can experiment freely:
-- **Looking is free**: Clicking thumbnails or hovering over film colors never permanently changes your map.
-- **Everything has Undo**: Every formal change supports standard `Ctrl+Z` / `Ctrl+Y`.
-- **One-click escape hatch**: Click **Restore Original** anytime to jump straight back to how your level looked when you opened it.
+Before you start, here is exactly how Look Snapshot Bench interacts with your level:
+- **Browsing vs. Applying**: Clicking mood thumbnails or hovering over film color cards only previews; formal changes are written to your level's lighting, fog, and Post Process Volume when you click **Apply**, commit a slider drag, run **Auto-fit**, or click a film card.
+- **Undo & Restore Scope**: Formal lighting, fog, and grading edits register Unreal Engine undo transactions (`Ctrl+Z` / `Ctrl+Y`). **Restore Original** previews the recorded lighting scope and asks for confirmation before restoring your opening lighting parameters while keeping your current camera position.
+- **Generated Assets**: Hover/preview uses temporary textures. Formally applying a portable or film LUT writes a standard `UTexture2D` to `/Game/LookSnapshotBench/GeneratedLUTs/` (reused by content hash). **Restore Original** does not automatically delete generated LUT assets or reconstruct physically deleted actors.
 
 ---
 
@@ -27,78 +27,78 @@ Before you click anything, three promises so you can experiment freely:
 
 1. Install **Look Snapshot Bench** to your Unreal Engine version (`5.8` or `5.9`) via **Fab / Epic Games Launcher**.
 2. Open your Blueprint or C++ project, go to **Edit → Plugins**, search for **Look Snapshot Bench**, enable it, and restart Unreal Engine.
-3. Open the workspace from either:
+3. Open the panel from either:
    - The **Look Snapshot Bench** icon on the top **Level Editor Toolbar**, or
    - Top menu: **Window → Look Snapshot Bench**.
-4. *(Optional)* Click the top-right **`...`** menu to switch between **Auto** (follows editor locale), **English**, and **中文** anytime.
+4. *(Optional)* Click the top-right **`...`** menu to switch between **Auto** (follows editor locale), **English**, and **中文**.
 
 ---
 
-## 2. Your First Great Look in 2 Minutes
+## 2. Quick Start (First Look & Comparison in 2 Minutes)
 
-Follow these 4 steps once and you'll know 80% of the plugin:
-
-1. **Click `Scene Check` (top-right)**  
-   Not sure if your level has a Sky Light, Fog, or Post Process Volume? **Scene Check** checks for you in one click. If anything is missing, it offers to add it safely (and you can undo it with `Ctrl+Z`).
-2. **Pick a mood & dial the strength**  
-   Stay in **Look → Presets**, pick any of the 13 built-in moods, and click **Apply**. Drag the **Preset Strength** slider (`0%–100%`) to mix between your original level and the new mood—even `40%–65%` often looks amazing.
-3. **Click `Auto-fit` if it feels too dark or bright**  
-   Wait about 1 second after moving your camera so Unreal's lighting settles, then click **Auto-fit**. The plugin automatically adjusts exposure, shadows, and fog to match *your* scene.
-4. **Peek at Before & After**  
-   Press and hold the **`\`** (Backslash) key—or hold the **Hold Base** button at the bottom—to instantly see your original level. Let go to bounce right back.
+1. **Run `Scene Check` (top-right)**  
+   Checks whether your loaded level has a Directional Light, Sky Light, Sky Atmosphere, Exponential Height Fog, and Post Process Volume. Missing actors are only added if you confirm, in a single undoable step.
+2. **Apply a Mood & Blend Strength**  
+   In **Look → Presets**, pick one of the 13 built-in moods and click **Apply**. Drag **Preset Strength** (`0%–100%`) to blend smoothly between your baseline lighting and the selected mood.
+3. **Run `Auto-fit` When Needed**  
+   After stopping the camera for ~1 second so Lumen and Auto Exposure settle, click **Auto-fit**. The plugin measures the live viewport and searches bounded exposure, grading, and fog adjustments for your scene.
+4. **Compare Before & After**  
+   - Press and hold **`\`** (Backslash) or hold **Hold Base** at the bottom bar to temporarily peek at the opening lighting state; release to return.
+   - Toggle **Split** at the bottom bar to drag a live split-screen divider against **Original** (default left side).
 
 ---
 
-## 3. Plain-English Button Map
+## 3. Button & Tab Reference
 
-| Where | Button / Tab | What It Does |
+| Location | Button / Tab | What It Does |
 |---|---|---|
-| Top Switch | **Look** | Change lighting moods, add film colors, tweak sliders, and save favorite looks. |
-| Top Switch | **Compare** | Lock camera angles, take clean shots of different versions, wipe A/B, and export review sheets. |
-| Inside Look | **Presets** | 13 built-in lighting atmospheres (grouped into 3 pages) + **Auto-fit** to match your map. |
-| Inside Look | **Color** | 7 built-in film color styles (hover to preview!) + import your own `.cube` LUT files. |
-| Inside Look | **Tune** | Simple manual sliders if you want to nudge brightness, color temperature, or fog yourself. |
-| Inside Look | **Snapshots** | Your saved lighting favorites for this level—click to jump between them anytime. |
-| Bottom Bar | **Hold Base** (`\`) | Hold down to peek at your original level; let go to come back. |
-| Bottom Bar | **+ Pin Node** / **Hold Node** | Pin a look you like as "Option A", try something else as "Option B", then compare them. |
-| Bottom Bar | **Split** | Turn on a draggable live split-screen line right inside the Unreal viewport. |
-| Bottom Bar | **`...` → Restore Original** | Reset everything cleanly back to how the level looked when you opened it. |
+| Top Switch | **Look** | Apply lighting moods, hover-preview film grades / `.cube` LUTs, fine-tune sliders, and save level snapshots. |
+| Top Switch | **Compare** | Manage locked cameras, capture repeatable Scene Versions, inspect shots with **A/B Curtain**, and export Contact Sheets. |
+| Inside Look | **Presets** | 13 built-in lighting moods (3 pages by light & color), 3-way preview switch (**Mood / Applied / Fitted**), **Auto-fit**, and **Fit snapshots**. |
+| Inside Look | **Color** | 7 built-in film color styles (hover to preview), **Import .cube**, **Lock** grade toggle, and Post Process target diagnostics. |
+| Inside Look | **Tune** | Direct manual sliders for exposure, color, fog, and sun/sky adjustments with per-row and full reset. |
+| Inside Look | **Snapshots** | Save lighting states per level; click to apply, hold to peek, or **Pin / Update / Delete** from each row. |
+| Bottom Bar | **Hold Base** (`\`) | Temporarily preview your opening level lighting while held. |
+| Bottom Bar | **+ Pin Node** / **Hold Node** | Pin the current look as a comparison checkpoint; once pinned, hold to peek at the pinned node. |
+| Bottom Bar | **Split** | Enable a draggable live split-screen wipe in the active viewport. |
+| Bottom Bar | **`...` (Node options)** | **Update Node**, **Revert to Node** (with preview), **Restore Original** (with preview), and **Split Left** (**Original** or **Node**). |
 
 ---
 
-## 4. Everyday Recipes (Follow-Along Workflows)
+## 4. Everyday Workflows
 
-### Recipe A: Try 3 Different Moods and Compare Them
-1. Apply Mood #1 in **Look → Presets** (and optionally click **Auto-fit**).
-2. Click **+ Pin Node** at the bottom bar to bookmark Mood #1.
-3. Apply Mood #2. Now click **Split** at the bottom bar and drag the divider across the viewport to compare Mood #1 vs. Mood #2 live.
-4. Want to keep both? Go to **Look → Snapshots** and save each one—click any row later to switch instantly.
+### Workflow A: Compare Two Lighting Moods Side by Side (Node vs. Current)
+1. Apply Mood A in **Look → Presets** (and optionally run **Auto-fit**).
+2. Click **+ Pin Node** on the bottom bar to save Mood A as your comparison node.
+3. Apply Mood B.
+4. Click the **`...` (Node options)** button next to **Split**, and under **Split Left** switch from **Original** to **Node**.
+5. Turn on **Split** and drag the divider across the viewport to compare Mood A (left) against Mood B (right) live. *(Switch **Split Left** back to **Original** anytime to compare against your baseline lighting.)*
 
-### Recipe B: A Preset Looks Great in One Corner, Too Dark Somewhere Else
-1. Save 2–5 **Snapshots** from different spots in your level (e.g., outdoors, shaded alley, hero landmark).
-2. In **Look → Presets**, click **Fit snapshots** instead of single-view **Auto-fit**.
-3. The plugin evaluates all your saved camera spots at once and balances the lighting across the whole level—without overwriting your saved snapshots.
+### Workflow B: Balance Lighting Across Multiple Camera Angles
+1. Save 2–5 **Snapshots** from different camera angles in your level (e.g., open yard, shaded alley, hero subject).
+2. In **Look → Presets**, click **Fit snapshots**.
+3. The plugin evaluates **your current camera view plus up to 5 recent distinct snapshot camera poses (up to 6 viewpoints total)** and balances exposure, grading, and fog across all of them—reading snapshot camera poses only, without overwriting your saved snapshots.
 
-### Recipe C: Keep Your Lighting, Just Add Film Colors or Your Own `.cube` LUT
+### Workflow C: Hover-Preview Film Colors & Import `.cube` LUTs
 1. Open **Look → Color**.
-2. Move your mouse over the 7 built-in film cards (**Airy**, **Film Print**, **Warm Vintage**, **Teal & Orange**, **Nordic Cool**, **Soft Pastel**, **Film B&W**). Your viewport updates **just on hover**—move away and nothing changed.
-3. Click a card to apply it, and drag the intensity slider to taste.
-4. Have `.cube` LUTs from DaVinci Resolve or Photoshop? Click **Import .cube**, pick your file, and click its card to apply.
-5. **Pro tip**: Turn on **Lock** in the Color tab to keep your film grade locked while testing different lighting presets.
+2. Move your cursor over the 7 built-in film cards (**Airy**, **Film Print**, **Warm Vintage**, **Teal & Orange**, **Nordic Cool**, **Soft Pastel**, **Film B&W**) to preview live on hover; move away to restore immediately.
+3. Click a card to apply it and adjust intensity independently.
+4. Click **Import .cube** to import external standard SDR 3D `.cube` LUTs (`2–65` size, up to `32 MB`).
+5. Toggle **Lock** in the Color tab to keep your chosen LUT and intensity intact while switching lighting presets, running Auto-fit, or blending lighting strength to `0%`.
 
-### Recipe D: Clean Before/After Shots or Review Sheets for Your Team / Client
-1. Switch to the **Compare** tab at the top.
-2. Save your favorite camera angle (or click **Import Level Cameras** to reuse cameras already in your map).
-3. Capture two or more **Scene Versions** (each version remembers lighting—and even object positions, visibility, or material swaps if you changed them).
-4. Pick any two shots and open **Compare 2 Shots (A/B Curtain)** for a clean draggable wipe window, or click **Export Contact Sheet** to generate a labeled comparison image ready to share.
+### Workflow D: Locked-Camera Versions, A/B Curtain & Contact Sheet Export
+1. Switch to **Compare** at the top of the panel.
+2. Save your camera angle or click **Import Level Cameras** to pull existing cameras from your level.
+3. Capture two or more **Scene Versions** (recording lighting plus supported actor transforms, visibility, and material overrides). Restoring a Scene Version previews affected actor counts first and commits as one undoable step.
+4. Select two shots and open **Compare 2 Shots (A/B Curtain)** for a dedicated draggable wipe window, or click **Export Contact Sheet** to save a labeled multi-shot comparison image for team or client review.
 
-### Optional Extras (Strictly Opt-In)
-- **Need dramatic light shafts?** Expand **Place lights** inside `Look → Presets` to drop a movable accent spotlight pair ~5 m in front of your camera. Switching presets manages these tagged lights cleanly and **never touches your own hand-placed lights**.
-- **Testing materials under new light?** Expand the collapsed **Surface Material** helper to create an editable prototype material—it never overwrites meshes in your scene.
+### Optional Opt-In Helpers
+- **Place lights** (inside `Look → Presets`): Spawns a tagged movable accent spotlight pair ~5 m in front of the camera. Managed light groups support replace/append/lock behavior and undo without claiming untagged hand-placed lights.
+- **Surface Material helper** (collapsed drawer): Creates editable prototype materials under `/Game/LookSnapshotBench/StyleSurfaces/` only when explicitly clicked; never overwrites existing scene meshes.
 
 ---
 
-## 5. Built-In Library Quick Reference
+## 5. Built-In Library & Shortcuts
 
 ### 13 Lighting Moods (Grouped into 3 Pages by Light & Color)
 | Page | Name | Vibe | Page | Name | Vibe |
@@ -111,56 +111,55 @@ Follow these 4 steps once and you'll know 80% of the plugin:
 | **P1** | **Sea Cave** | Cool coastal cave daylight | **P3** | **Blue Hour** | Deep twilight snow woods |
 | **P2** | **Sunset Haze** | Golden backlit evening mist | | | |
 
-> **Preview Switch**: At the top of `Look → Presets`, switch cards anytime between **Mood** (AI concept cards), **Applied** (direct in-engine sample), and **Fitted** (auto-fit in-engine sample). Preview mode only changes the thumbnails and never edits your level.
+> **Preview Switch**: At the top of `Look → Presets`, switch thumbnails anytime between **Mood** (AI concept cards), **Applied** (direct in-engine sample), and **Fitted** (auto-fit in-engine sample). Changing preview mode only updates the cards and does not modify your level.
 
-### 7 Film Color Grades
+### 7 Built-In Film Color Grades
 `Airy` · `Film Print` · `Warm Vintage` · `Teal & Orange` · `Nordic Cool` · `Soft Pastel` · `Film B&W`
 
-### Handy Shortcuts
-- Hold **`\`** (Backslash): Peek original level (`Hold Base`)
-- **`Esc`** while dragging a slider: Cancel that drag
+### Keyboard Shortcuts
+- Hold **`\`** (Backslash): Temporarily peek original lighting (`Hold Base`) while panel is open
+- **`Esc`** while dragging a slider: Cancel active slider drag
 - **`Ctrl+Z` / `Ctrl+Y`**: Undo / Redo
 
 ---
 
-## 6. Quick Fixes & Common Questions
+## 6. Troubleshooting & Safe Uninstallation
 
-**My film color looks weak—or "Film B&W" still shows color!**  
-Look at the **Post Process target bar** inside `Look → Color`. Usually one of three things is happening, and the bar will tell you which one:
-1. Your Post Process Volume has **Blend Weight** below `1.0`.
-2. Your volume is **Local (bounded)** instead of covering the whole level (`Infinite Extent`).
-3. Your level uses a stylized **Post Process Material** (like a cel-shader) running on top of standard color grading.
+**Film color looks weaker than expected—or "Film B&W" still shows color**  
+Check the **Post Process target bar** inside `Look → Color`:
+1. Your Post Process Volume may have **Blend Weight** below `1.0`.
+2. Your volume may be **Local (bounded)** instead of `Infinite Extent (Unbound)`.
+3. Your level may have an upper-layer **Post Process Material** (e.g., a cel-shader) modifying final colors.
 
-**Auto-fit looked slightly too bright/dark right after I flew the camera somewhere new.**  
-Give Unreal ~1 second after stopping the camera so Lumen and Auto Exposure finish settling, then click **Auto-fit** again.
+**Auto-fit looks slightly bright or dark immediately after moving the camera**  
+Wait ~1 second after stopping camera motion so Lumen GI and Auto Exposure converge, then run **Auto-fit** again.
 
-**How do I move my saved presets, cameras, and snapshots to another UE project?**  
-Click the top-right **`...`** menu → **Back up editable looks** to save a portable backup folder. In your new project, click **`...`** → **Review and import backup** to preview what will be imported before anything is written.
+**Migrating presets, cameras, and snapshots to another project**  
+Use top-right **`...`** → **Back up editable looks** to export a portable backup folder, then **`...`** → **Review and import backup** in the destination project. Imports preview conflicts and missing references before writing and keep existing data intact if canceled or failed.
 
-**My `.cube` LUT wouldn't import.**  
-Make sure it's a standard 3D `.cube` file (cube size `2–65`, under `32 MB`). 1D-only LUTs or damaged files are safely skipped without affecting your scene.
+**`.cube` file failed to import**  
+Verify that the file is a valid 3D `.cube` LUT (`LUT_3D_SIZE` `2–65`, max `32 MB`). 1D-only LUTs or malformed files are rejected without altering your active look.
 
-**How do I uninstall cleanly?**  
-1. Go to **Edit → Plugins**, disable **Look Snapshot Bench**, and restart Unreal Engine.
-2. *(Optional)* Delete `<YourProject>/Saved/LookSnapshotBench/` if you no longer need local snapshots or exported contact sheets.
-3. *(Tip)* If your level still uses a film LUT you formally applied, keep `/Game/LookSnapshotBench/GeneratedLUTs/` (or clear the LUT in your Post Process Volume first) so your final game keeps its exact color grade.
+**Uninstalling cleanly**  
+1. Open **Edit → Plugins**, disable **Look Snapshot Bench**, and restart Unreal Engine.
+2. *(Optional)* Remove `<Project>/Saved/LookSnapshotBench/` if you no longer need local snapshots, backups, or exports.
+3. *(Important)* If your level's Post Process Volume still references a LUT under `/Game/LookSnapshotBench/GeneratedLUTs/`, keep that texture asset (or clear/replace the volume's LUT reference first) before deleting `/Game/LookSnapshotBench/`.
 
 ---
 
-## 7. Technical Notes & Boundaries
+## 7. Technical Notes & Scope Boundaries
 
-- **Zero Packaged Game Overhead**: `LookSnapshotBench` is an **Editor-only** module (`Type: Editor`) and is automatically excluded from packaged game builds.
-- **Where Files Live**:
-  - `<Project>/Saved/LookSnapshotBench/` — Local custom presets (`Presets/`), film cache (`Film/`), snapshots, cameras, compare basket, and exports.
-  - `/Game/LookSnapshotBench/GeneratedLUTs/` — Standard `UTexture2D` LUT assets created *only* when you formally apply a portable/film LUT to a persistent level (deduplicated by content hash; hover previews use transient textures only).
-  - `/Game/LookSnapshotBench/StyleSurfaces/` — Created *only* if you explicitly click the optional surface material helper.
-- **`.cube` Color Pipeline**: Built-in film grades (original ASC CDL) and imported `.cube` files are sampled through Unreal Engine's built-in `OpenColorIOWrapper` (tetrahedral sampling into a standard `256×16` UE LUT strip). Intended for display-referred SDR creative look LUTs; does not auto-decode camera Log or perform HDR display transforms.
-- **Restore & World Partition Limits**: Snapshots and Scene Versions restore properties on **currently loaded** actors and cannot recreate actors that have been physically deleted from the level. Restoring a Scene Version always previews affected actor counts first and commits as a single undoable transaction.
-- **Showcase Notice**: 3D environments shown in Fab gallery images and showcase videos are used solely for visual demonstration and are not included in this plugin package.
+- **Editor-Only Module**: `LookSnapshotBench` uses `Type: Editor` and is excluded from packaged game builds. Standard `UTexture2D` LUT assets already assigned to your level's Post Process Volume continue working in packaged games without the plugin.
+- **Data Locations**:
+  - `<Project>/Saved/LookSnapshotBench/` — Custom presets (`Presets/`), film LUT cache (`Film/`), snapshots, camera library, compare basket, and exports.
+  - `/Game/LookSnapshotBench/GeneratedLUTs/` — Persistent `UTexture2D` LUT assets created only upon formal LUT application (deduplicated by content hash).
+  - `/Game/LookSnapshotBench/StyleSurfaces/` — Created only if you manually click the optional surface material helper.
+- **`.cube` Pipeline**: Built-in original ASC CDL grades and imported `.cube` files are evaluated via Unreal Engine's built-in `OpenColorIOWrapper` (tetrahedral sampling into a `256×16` UE LUT texture). Designed for display-referred SDR creative look LUTs; does not auto-detect camera Log or perform HDR display conversion.
+- **Loaded Actors & Deletion Boundaries**: Scene Check, lighting edits, and Scene Version restore operate on **currently loaded** actors (including loaded cells in World Partition) and cannot reconstruct physically deleted actors.
+- **Showcase Notice**: 3D environments shown in store gallery images or demo videos are for visual demonstration only and are not included in this plugin.
 
 ---
 
 ## Support
 
-Need help, spotted a bug, or have a feature suggestion?  
-Open an issue on [GitHub Issues](https://github.com/velaturia/LookSnapshotBench-Docs/issues) with your Unreal Engine version (`5.8` / `5.9`) and a short description of what happened.
+Need help or found an issue? Open a ticket on [GitHub Issues](https://github.com/velaturia/LookSnapshotBench-Docs/issues) with your Unreal Engine version (`5.8` / `5.9`) and steps to reproduce.

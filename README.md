@@ -39,7 +39,7 @@ Before you start, here is exactly how Look Snapshot Bench interacts with your le
 1. **Run `Check` (top-right)**
    Checks whether your loaded level has a Directional Light, Sky Light, Sky Atmosphere, Exponential Height Fog, and Post Process Volume. Missing actors are only added if you confirm, in a single undoable step.
 2. **Apply a Mood & Blend Strength**  
-   Pick a mood in **Look → Presets**. **Selected** means the mood has yet to be applied. **Preview on Selection** temporarily shows it as you browse. Click **Apply** or drag **Preset strength** to blend it in. Releasing the slider applies the look. **Reapply** starts the same preset over at this strength and resets its fit and manual tweaks.
+   Pick a mood in **Look → Presets**. In the wide grid, the outline follows your selection. A check mark stays on the applied preset while you browse another one. **Selected** means the mood has yet to be applied. **Preview on Selection** temporarily shows it as you browse. Click **Apply** or drag **Preset strength** to blend it in. Releasing the slider applies the look. **Reapply** starts the same preset over at this strength and resets its fit and manual tweaks.
 3. **Run `Auto-fit` When Needed**  
    Let the exposure settle, then click **Auto-fit** below the preset controls. Use **Hold before** to check the difference. **Undo fit** is available until the next edit. Expand **Measurements & fine-tuning** for **Measure**, **Nudge**, the histogram and per-view readings. At reduced strength, readings for a blended fit are estimates.
 4. **Compare Before & After**  

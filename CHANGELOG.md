@@ -6,6 +6,6 @@
 - **13 Built-In Lighting Moods**: Organized into 3 pages by light and color with `0%–100%` strength blending.
 - **Calibration** — Use **Auto-fit** or **Multi-view** for up to six views. Expand **Measurements & fine-tuning** to inspect the histogram and clipping data. **Reapply** distinguishes resetting a preset from applying it for the first time.
 - **Film Color Grading & `.cube` LUTs**: 7 built-in original OCIO ASC CDL film styles with hover-to-preview, external SDR 3D `.cube` import (`2–65` size, up to `32 MB`), **Lock** grade persistence, and Post Process Volume target diagnostics.
-- **Compare & Review Tools**: Locked-camera library, reversible Scene Versions with pre-restore impact previews, Hold Base (`\`), Set Reference, live viewport Split (**Split Left**: Original or Reference), dedicated **A/B Curtain Compare** window, and **Contact Sheet** export.
+- **Compare & Review Tools**: Locked-camera library, **Restore Set Dressing** with scope previews, **View Original PNG**, overwrite and deletion safeguards, Hold Base (`\`), Set Reference, live viewport Split (**Split Left**: Original or Reference), dedicated **A/B Curtain Compare** window, and **Contact Sheet** export.
 - **Safety & Portability**: Scene Check assistant, opt-in managed accent light groups, portable JSON backup/import, preview-before-restore dialogs, and Editor-only module packaging (excluded from packaged game builds).
 - **Engine Support**: Unreal Engine 5.8 and Unreal Engine 5.9 (Win64 Editor).

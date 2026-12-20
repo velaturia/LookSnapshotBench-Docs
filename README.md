@@ -39,7 +39,7 @@ Before you start, here is exactly how Look Snapshot Bench interacts with your le
 1. **Run `Check` (top-right)**
    Checks whether your loaded level has a Directional Light, Sky Light, Sky Atmosphere, Exponential Height Fog, and Post Process Volume. Missing actors are only added if you confirm, in a single undoable step.
 2. **Apply a Mood & Blend Strength**  
-   Pick a mood in **Look → Presets**. Click **Apply** or drag **Preset strength** to blend it in. Releasing the slider applies the look. **Reapply** starts the same preset over at this strength and resets its fit and manual tweaks.
+   Pick a mood in **Look → Presets**. **Selected** means the mood has yet to be applied. **Preview on Selection** temporarily shows it as you browse. Click **Apply** or drag **Preset strength** to blend it in. Releasing the slider applies the look. **Reapply** starts the same preset over at this strength and resets its fit and manual tweaks.
 3. **Run `Auto-fit` When Needed**  
    Let the exposure settle, then click **Auto-fit** below the preset controls. Use **Hold before** to check the difference. **Undo fit** is available until the next edit. Expand **Measurements & fine-tuning** for **Measure**, **Nudge**, the histogram and per-view readings. At reduced strength, readings for a blended fit are estimates.
 4. **Compare Before & After**  
@@ -65,7 +65,7 @@ Before you start, here is exactly how Look Snapshot Bench interacts with your le
 
 **What each restore action changes**
 
-**Restore Original** returns to the lighting recorded when the level opened. **Restore Reference** uses the temporary reference. In **Tune**, **Restore Level Defaults** applies saved defaults, while **Clear Saved Level Defaults** only clears your saved defaults. **Restore Color** restores the original LUT settings on the selected volume. The gallery’s **Restore** also affects supported scene objects.
+**Restore Original** returns to the lighting recorded when the level opened. **Restore Reference** uses the temporary reference. In **Tune**, **Restore Level Defaults** applies saved defaults, while **Clear Saved Level Defaults** only clears your saved defaults. **Restore Color** restores the original LUT settings on the selected volume. The gallery’s **Restore Set Dressing** also applies recorded actor transforms, editor visibility and material overrides.
 ---
 
 ## 4. Everyday Workflows
@@ -92,8 +92,22 @@ Before you start, here is exactly how Look Snapshot Bench interacts with your le
 ### Workflow D: Locked-Camera Versions, A/B Curtain & Contact Sheet Export
 1. Switch to **Compare** at the top of the panel.
 2. Use **Viewport → + Capture** to save a scene version at the current camera. For batches across maps, use **Cross-Level → Record Current View** or **Import Level Cameras**.
-3. Save another version after editing. On a card, **Compare** previews that version from your current camera, **View** jumps to the saved camera and **Restore** previews changes to supported transforms, visibility, material overrides and lighting before confirmation.
-4. In the gallery menu, choose **Compare 2 Shots (A/B Curtain)** to compare versions, or **Export Contact Sheet** to save a labeled overview.
+3. Capture again after editing. Click a card to select it or hold to preview. Release to return. **View** recalls the saved camera and field of view.
+4. Choose **… → View Original PNG** on a card to open the original capture in your default image viewer. Use **Compare 2 Shots (A/B Curtain)** in the gallery menu to compare two saved images, including terrain or foliage changes.
+5. **Compare** renders the recorded set dressing from your current view. After resizing the viewport, use **Realign** to refresh this comparison without changing the original PNG.
+6. **Restore Set Dressing** previews the scope before you confirm. Ctrl+Z undoes the applied changes. Choose **Export Contact Sheet** for a labeled overview.
+
+**What Restore Set Dressing covers**
+
+Recorded actor location, rotation, scale, temporary editor visibility, supported material overrides and lighting. Actors added within the captured scope are hidden. Deleted actors cannot be recreated. Actors in hidden levels, unloaded actors and unmatched actors are skipped. Show or load the relevant level and try again.
+
+Landscape sculpting, foliage instances, Blueprint child component transforms and arbitrary Blueprint variables are outside the recording scope. Current-view comparisons cannot reproduce these edits. Keep a separate level backup or use version control for full recovery.
+
+**Keeping previous versions**
+
+Choose **… → Re-capture and Overwrite… → Save as New Version** to keep the original. Confirming an overwrite replaces the saved image, camera and set dressing. Deleting a version removes all three. Ctrl+Z cannot undo either file operation.
+
+After **Capture All & Wipe**, click **Open A/B Curtain** to bring the latest comparison back, including when its tab opened on another monitor.
 
 ### Optional Accent Lights
 - **Place lights** in **Look → Presets** adds a tagged spotlight group. You can replace, append, lock or undo the group without taking control of untagged lights.
@@ -154,7 +168,7 @@ Verify that the file is a valid 3D `.cube` LUT (`LUT_3D_SIZE` `2–65`, max `32 
   - `<Project>/Saved/LookSnapshotBench/` — Custom presets (`Presets/`), film LUT cache (`Film/`), snapshots, camera library, gallery, and exports.
   - `/Game/LookSnapshotBench/GeneratedLUTs/` — Persistent `UTexture2D` LUT assets created only upon formal LUT application (deduplicated by content hash).
 - **`.cube` Pipeline**: Built-in original ASC CDL grades and imported `.cube` files are evaluated via Unreal Engine's built-in `OpenColorIOWrapper` (tetrahedral sampling into a `256×16` UE LUT texture). Designed for display-referred SDR creative look LUTs; does not auto-detect camera Log or perform HDR display conversion.
-- **Loaded Actors & Deletion Boundaries**: Scene Check, lighting edits, and Scene Version restore operate on **currently loaded** actors (including loaded cells in World Partition) and cannot reconstruct physically deleted actors.
+- **Loaded Actors & Deletion Boundaries**: Scene Check, lighting edits, and **Restore Set Dressing** operate on **currently loaded** actors (including loaded cells in World Partition) and cannot reconstruct physically deleted actors.
 - **Showcase Notice**: 3D environments shown in store gallery images or demo videos are for visual demonstration only and are not included in this plugin.
 
 ---

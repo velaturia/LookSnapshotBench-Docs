@@ -168,7 +168,7 @@
 
 ## 7. 技术说明与边界
 
-- **纯编辑器模块**：`LookSnapshotBench` 为 `Type: Editor` 模块，打包游戏时自动排除。已正式分配给关卡后期体积的标准 `UTexture2D` LUT 资产在成品游戏中可独立生效。
+- **纯编辑器模块**：`LookSnapshotBench` 的编辑器模块不参与游戏运行。UE 可能把插件描述文件和过滤配置带入游戏包，因此游戏启动日志里仍可能出现插件名。已正式分配给关卡后期体积的标准 `UTexture2D` LUT 资产在成品游戏中可独立生效。
 - **文件存放路径**：
   - `<项目>/Saved/LookSnapshotBench/`：自定义预设（`Presets/`）、风格 LUT 缓存（`Film/`）、快照、机位库、图库与导出图片。
   - `/Game/LookSnapshotBench/GeneratedLUTs/`：仅在正式套用可移植/胶片 LUT 时生成的 `UTexture2D` 资产（按内容哈希去重）。

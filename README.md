@@ -165,7 +165,7 @@ Verify that the file is a valid 3D `.cube` LUT (`LUT_3D_SIZE` `2–65`, max `32 
 
 ## 7. Technical Notes & Scope Boundaries
 
-- **Editor-Only Module**: `LookSnapshotBench` uses `Type: Editor` and is excluded from packaged game builds. Standard `UTexture2D` LUT assets already assigned to your level's Post Process Volume continue working in packaged games without the plugin.
+- **Editor-Only Module**: The `LookSnapshotBench` editor module is not linked into your game. Unreal Engine may package its plugin descriptor and filter configuration, so you may still see the plugin name in startup logs. Standard `UTexture2D` LUT assets already assigned to your level's Post Process Volume continue working in packaged games without the plugin.
 - **Data Locations**:
   - `<Project>/Saved/LookSnapshotBench/` — Custom presets (`Presets/`), film LUT cache (`Film/`), snapshots, camera library, gallery, and exports.
   - `/Game/LookSnapshotBench/GeneratedLUTs/` — Persistent `UTexture2D` LUT assets created only upon formal LUT application (deduplicated by content hash).

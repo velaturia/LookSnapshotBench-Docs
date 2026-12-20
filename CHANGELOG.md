@@ -8,5 +8,5 @@
 - **Film Color Grading & `.cube` LUTs**: 7 built-in original OCIO ASC CDL film styles with hover-to-preview, external SDR 3D `.cube` import (`2–65` size, up to `32 MB`), **Lock** grade persistence, and Post Process Volume target diagnostics.
 - **Restore Original** previews an optional switch-off for newly added local lights. Restore details expand when items are skipped. Saved camera and snapshot updates ask before overwriting, and grading conflicts name both color choices.
 - **Compare & Review Tools**: Locked-camera library, **Restore Set Dressing** with scope previews, **View Original PNG**, overwrite and deletion safeguards, Hold Base (`\`), Set Reference, live viewport Split (**Split Left**: Original or Reference), dedicated **A/B Curtain Compare** window, and **Contact Sheet** export.
-- **Safety & Portability**: Scene Check assistant, opt-in managed accent light groups, portable JSON backup/import, preview-before-restore dialogs, and Editor-only module packaging (excluded from packaged game builds).
+- **Safety & Portability**: Scene Check assistant, opt-in managed accent light groups, portable JSON backup/import, preview-before-restore dialogs, and an editor module that stays out of the game executable. Unreal Engine may retain the plugin descriptor and filter settings.
 - **Engine Support**: Unreal Engine 5.8 and Unreal Engine 5.9 (Win64 Editor).

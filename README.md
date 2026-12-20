@@ -17,7 +17,7 @@
 ### What This Plugin Modifies (Clear Boundaries Up Front)
 
 Before you start, here is exactly how Look Snapshot Bench interacts with your level:
-- **Browsing vs. Applying**: Clicking mood thumbnails or hovering over film color cards only previews; formal changes are written to your level's lighting, fog, and Post Process Volume when you click **Apply**, commit a slider drag, run **Auto-fit**, or click a film card.
+- **Preview and apply** — Selecting a preset highlights it. Enable **Preview on Selection** or use **Hold** for a temporary preview. In **Color**, hover to preview and click to apply. Applying a preset, releasing the strength slider or accepting a fit changes the level.
 - **Undo & Restore Scope**: Formal lighting, fog, and grading edits register Unreal Engine undo transactions (`Ctrl+Z` / `Ctrl+Y`). **Restore Original** previews the recorded lighting scope and asks for confirmation before restoring your opening lighting parameters while keeping your current camera position.
 - **Generated Assets**: Hover/preview uses temporary textures. Formally applying a portable or film LUT writes a standard `UTexture2D` to `/Game/LookSnapshotBench/GeneratedLUTs/` (reused by content hash). **Restore Original** does not automatically delete generated LUT assets or reconstruct physically deleted actors.
 
@@ -36,12 +36,12 @@ Before you start, here is exactly how Look Snapshot Bench interacts with your le
 
 ## 2. Quick Start (First Look & Comparison in 2 Minutes)
 
-1. **Run `Scene Check` (top-right)**  
+1. **Run `Check` (top-right)**
    Checks whether your loaded level has a Directional Light, Sky Light, Sky Atmosphere, Exponential Height Fog, and Post Process Volume. Missing actors are only added if you confirm, in a single undoable step.
 2. **Apply a Mood & Blend Strength**  
-   In **Look → Presets**, pick one of the 13 built-in moods and click **Apply**. Drag **Preset Strength** (`0%–100%`) to blend smoothly between your baseline lighting and the selected mood.
+   Pick a mood in **Look → Presets**. Click **Apply** or drag **Preset strength** to blend it in. Releasing the slider applies the look. **Reapply** starts the same preset over at this strength and resets its fit and manual tweaks.
 3. **Run `Auto-fit` When Needed**  
-   After stopping the camera for ~1 second so Lumen and Auto Exposure settle, click **Auto-fit**. The plugin measures the live viewport and searches bounded exposure, grading, and fog adjustments for your scene.
+   Let the exposure settle, then click **Auto-fit** below the preset controls. Use **Hold before** to check the difference. **Undo fit** is available until the next edit. Expand **Measurements & fine-tuning** for **Measure**, **Nudge**, the histogram and per-view readings. At reduced strength, readings for a blended fit are estimates.
 4. **Compare Before & After**  
    - Press and hold **`\`** (Backslash) or hold **Hold Base** at the bottom bar to temporarily peek at the opening lighting state; release to return.
    - Toggle **Split** at the bottom bar to drag a live split-screen divider against **Original** (default left side).
@@ -54,29 +54,32 @@ Before you start, here is exactly how Look Snapshot Bench interacts with your le
 |---|---|---|
 | Top Switch | **Look** | Apply lighting moods, hover-preview film grades / `.cube` LUTs, fine-tune sliders, and save level snapshots. |
 | Top Switch | **Compare** | Manage locked cameras, capture repeatable Scene Versions, inspect shots with **A/B Curtain**, and export Contact Sheets. |
-| Inside Look | **Presets** | 13 built-in lighting moods (3 pages by light & color), **Auto-fit**, and **Fit snapshots**. |
+| Inside Look | **Presets** | 13 built-in lighting moods (3 pages by light & color), **Auto-fit**, and **Multi-view**. |
 | Inside Look | **Color** | 7 built-in film color styles (hover to preview), **Import .cube**, **Lock** grade toggle, and Post Process target diagnostics. |
 | Inside Look | **Tune** | Direct manual sliders for exposure, color, fog, and sun/sky adjustments with per-row and full reset. |
-| Inside Look | **Snapshots** | Save lighting states per level; click to apply, hold to peek, or **Pin / Update / Delete** from each row. |
+| Inside Look | **Snapshots** | Save lighting states per level; click to apply, hold to peek, or **Set Ref. / Update / Delete** from each row. |
 | Bottom Bar | **Hold Base** (`\`) | Temporarily preview your opening level lighting while held. |
-| Bottom Bar | **+ Pin Node** / **Hold Node** | Pin the current look as a comparison checkpoint; once pinned, hold to peek at the pinned node. |
+| Bottom Bar | **Set Reference** / **Hold Reference** | Keep one temporary lighting reference. Hold to preview it. Save a snapshot to keep a look for later sessions. |
 | Bottom Bar | **Split** | Enable a draggable live split-screen wipe in the active viewport. |
-| Bottom Bar | **`...` (Node options)** | **Update Node**, **Revert to Node** (with preview), **Restore Original** (with preview), and **Split Left** (**Original** or **Node**). |
+| Bottom Bar | **`...` (Comparison options)** | **Update Reference**, **Restore Reference** (with preview), **Restore Original** (with preview), and **Split Left** (**Original** or **Reference**). |
 
+**What each restore action changes**
+
+**Restore Original** returns to the lighting recorded when the level opened. **Restore Reference** uses the temporary reference. In **Tune**, **Restore Level Defaults** applies saved defaults, while **Clear Saved Level Defaults** only clears your saved defaults. **Restore Color** restores the original LUT settings on the selected volume. The gallery’s **Restore** also affects supported scene objects.
 ---
 
 ## 4. Everyday Workflows
 
-### Workflow A: Compare Two Lighting Moods Side by Side (Node vs. Current)
+### Workflow A: Compare Two Lighting Moods Side by Side (Reference vs. Current)
 1. Apply Mood A in **Look → Presets** (and optionally run **Auto-fit**).
-2. Click **+ Pin Node** on the bottom bar to save Mood A as your comparison node.
+2. Click **Set Reference** on the bottom bar. The button changes to **Hold Reference**.
 3. Apply Mood B.
-4. Click the **`...` (Node options)** button next to **Split**, and under **Split Left** switch from **Original** to **Node**.
+4. Click the **`...` (Comparison options)** button next to **Split**, and under **Split Left** switch from **Original** to **Reference**.
 5. Turn on **Split** and drag the divider across the viewport to compare Mood A (left) against Mood B (right) live. *(Switch **Split Left** back to **Original** anytime to compare against your baseline lighting.)*
 
 ### Workflow B: Balance Lighting Across Multiple Camera Angles
 1. Save 2–5 **Snapshots** from different camera angles in your level (e.g., open yard, shaded alley, hero subject).
-2. In **Look → Presets**, click **Fit snapshots**.
+2. In **Look → Presets**, apply the mood you want to fit, then click **Multi-view**.
 3. The plugin evaluates **your current camera view plus up to 5 recent distinct snapshot camera poses (up to 6 viewpoints total)** and balances exposure, grading, and fog across all of them—reading snapshot camera poses only, without overwriting your saved snapshots.
 
 ### Workflow C: Hover-Preview Film Colors & Import `.cube` LUTs
@@ -88,13 +91,12 @@ Before you start, here is exactly how Look Snapshot Bench interacts with your le
 
 ### Workflow D: Locked-Camera Versions, A/B Curtain & Contact Sheet Export
 1. Switch to **Compare** at the top of the panel.
-2. Save your camera angle or click **Import Level Cameras** to pull existing cameras from your level.
-3. Capture two or more **Scene Versions** (recording lighting plus supported actor transforms, visibility, and material overrides). Restoring a Scene Version previews affected actor counts first and commits as one undoable step.
-4. Select two shots and open **Compare 2 Shots (A/B Curtain)** for a dedicated draggable wipe window, or click **Export Contact Sheet** to save a labeled multi-shot comparison image for team or client review.
+2. Use **Viewport → + Capture** to save a scene version at the current camera. For batches across maps, use **Cross-Level → Record Current View** or **Import Level Cameras**.
+3. Save another version after editing. On a card, **Compare** previews that version from your current camera, **View** jumps to the saved camera and **Restore** previews changes to supported transforms, visibility, material overrides and lighting before confirmation.
+4. In the gallery menu, choose **Compare 2 Shots (A/B Curtain)** to compare versions, or **Export Contact Sheet** to save a labeled overview.
 
-### Optional Opt-In Helpers
-- **Place lights** (inside `Look → Presets`): Spawns a tagged movable accent spotlight pair ~5 m in front of the camera. Managed light groups support replace/append/lock behavior and undo without claiming untagged hand-placed lights.
-- **Surface Material helper** (collapsed drawer): Creates editable prototype materials under `/Game/LookSnapshotBench/StyleSurfaces/` only when explicitly clicked; never overwrites existing scene meshes.
+### Optional Accent Lights
+- **Place lights** in **Look → Presets** adds a tagged spotlight group. You can replace, append, lock or undo the group without taking control of untagged lights.
 
 ---
 
@@ -149,9 +151,8 @@ Verify that the file is a valid 3D `.cube` LUT (`LUT_3D_SIZE` `2–65`, max `32 
 
 - **Editor-Only Module**: `LookSnapshotBench` uses `Type: Editor` and is excluded from packaged game builds. Standard `UTexture2D` LUT assets already assigned to your level's Post Process Volume continue working in packaged games without the plugin.
 - **Data Locations**:
-  - `<Project>/Saved/LookSnapshotBench/` — Custom presets (`Presets/`), film LUT cache (`Film/`), snapshots, camera library, compare basket, and exports.
+  - `<Project>/Saved/LookSnapshotBench/` — Custom presets (`Presets/`), film LUT cache (`Film/`), snapshots, camera library, gallery, and exports.
   - `/Game/LookSnapshotBench/GeneratedLUTs/` — Persistent `UTexture2D` LUT assets created only upon formal LUT application (deduplicated by content hash).
-  - `/Game/LookSnapshotBench/StyleSurfaces/` — Created only if you manually click the optional surface material helper.
 - **`.cube` Pipeline**: Built-in original ASC CDL grades and imported `.cube` files are evaluated via Unreal Engine's built-in `OpenColorIOWrapper` (tetrahedral sampling into a `256×16` UE LUT texture). Designed for display-referred SDR creative look LUTs; does not auto-detect camera Log or perform HDR display conversion.
 - **Loaded Actors & Deletion Boundaries**: Scene Check, lighting edits, and Scene Version restore operate on **currently loaded** actors (including loaded cells in World Partition) and cannot reconstruct physically deleted actors.
 - **Showcase Notice**: 3D environments shown in store gallery images or demo videos are for visual demonstration only and are not included in this plugin.

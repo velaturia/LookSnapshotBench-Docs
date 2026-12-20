@@ -54,7 +54,7 @@ Before you start, here is exactly how Look Snapshot Bench interacts with your le
 |---|---|---|
 | Top Switch | **Look** | Apply lighting moods, hover-preview film grades / `.cube` LUTs, fine-tune sliders, and save level snapshots. |
 | Top Switch | **Compare** | Manage locked cameras, capture repeatable Scene Versions, inspect shots with **A/B Curtain**, and export Contact Sheets. |
-| Inside Look | **Presets** | 13 built-in lighting moods (3 pages by light & color), 3-way preview switch (**Mood / Applied / Fitted**), **Auto-fit**, and **Fit snapshots**. |
+| Inside Look | **Presets** | 13 built-in lighting moods (3 pages by light & color), **Auto-fit**, and **Fit snapshots**. |
 | Inside Look | **Color** | 7 built-in film color styles (hover to preview), **Import .cube**, **Lock** grade toggle, and Post Process target diagnostics. |
 | Inside Look | **Tune** | Direct manual sliders for exposure, color, fog, and sun/sky adjustments with per-row and full reset. |
 | Inside Look | **Snapshots** | Save lighting states per level; click to apply, hold to peek, or **Pin / Update / Delete** from each row. |
@@ -110,8 +110,6 @@ Before you start, here is exactly how Look Snapshot Bench interacts with your le
 | **P1** | **Quiet Lake** | Calm cool lakeside fog | **P3** | **Moonlit Snow** | Dreamy moonlit winter courtyard |
 | **P1** | **Sea Cave** | Cool coastal cave daylight | **P3** | **Blue Hour** | Deep twilight snow woods |
 | **P2** | **Sunset Haze** | Golden backlit evening mist | | | |
-
-> **Preview Switch**: At the top of `Look → Presets`, switch thumbnails anytime between **Mood** (AI concept cards), **Applied** (direct in-engine sample), and **Fitted** (auto-fit in-engine sample). Changing preview mode only updates the cards and does not modify your level.
 
 ### 7 Built-In Film Color Grades
 `Airy` · `Film Print` · `Warm Vintage` · `Teal & Orange` · `Nordic Cool` · `Soft Pastel` · `Film B&W`

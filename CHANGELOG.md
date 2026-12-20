@@ -3,7 +3,7 @@
 ## v1.0.0 — Initial Fab Release
 
 - **Dual-Workbench Editor UI**: Unified **Look** and **Compare** tabs with instant **English / 中文 / Auto** UI switching.
-- **13 Built-In Lighting Moods**: Organized into 3 pages by light and color with `0%–100%` strength blending. The wide grid marks the applied preset while you browse. The local light list updates as lights are added or removed and when levels change.
+- **13 Built-In Lighting Moods**: Organized into 3 uniform 3-column pages by light and color with `0%–100%` strength blending and double-click to apply. The wide grid marks the applied preset while you browse. The local light list updates as lights are added or removed and when levels change.
 - **Calibration** — Use **Auto-fit** or **Multi-view** for up to six views. Expand **Measurements & fine-tuning** to inspect the histogram and clipping data. **Reapply** distinguishes resetting a preset from applying it for the first time.
 - **Film Color Grading & `.cube` LUTs**: 7 built-in original OCIO ASC CDL film styles with hover-to-preview, external SDR 3D `.cube` import (`2–65` size, up to `32 MB`), **Lock** grade persistence, and Post Process Volume target diagnostics.
 - **Compare & Review Tools**: Locked-camera library, **Restore Set Dressing** with scope previews, **View Original PNG**, overwrite and deletion safeguards, Hold Base (`\`), Set Reference, live viewport Split (**Split Left**: Original or Reference), dedicated **A/B Curtain Compare** window, and **Contact Sheet** export.

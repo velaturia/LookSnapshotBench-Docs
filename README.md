@@ -191,7 +191,8 @@ Verify that the file is a valid 3D `.cube` LUT (`LUT_3D_SIZE` `2–65`, max `32 
   - `/Game/LookSnapshotBench/GeneratedLUTs/` — Persistent `UTexture2D` LUT assets created only upon formal LUT application (deduplicated by content hash).
 - **`.cube` Pipeline**: Built-in original ASC CDL grades and imported `.cube` files are evaluated via Unreal Engine's built-in `OpenColorIOWrapper` (tetrahedral sampling into a `256×16` UE LUT texture). Designed for display-referred SDR creative look LUTs; does not auto-detect camera Log or perform HDR display conversion.
 - **Loaded Actors & Deletion Boundaries**: Scene Check, lighting edits, and **Restore Set Dressing** operate on **currently loaded** actors (including loaded cells in World Partition) and cannot reconstruct physically deleted actors.
-- **Showcase Notice**: 3D environments shown in store gallery images or demo videos are for visual demonstration only and are not included in this plugin.
+- **Demo scenes** — The environments in the gallery and video are shown for demonstration only. The plugin does not include these scenes.
+- **AI disclosure** — AI tools assisted with parts of the C++ editor code, the 13 Mood concept thumbnails and the plugin icon. The promotional video uses a Google Flow Music score. Its soundtrack is separate from the plugin.
 
 ---
 

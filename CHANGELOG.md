@@ -1,6 +1,15 @@
-# Changelog
+<a name="changelog"></a>
 
-## v1.0.0 — Initial Fab Release
+# LightShift · Changelog
+
+<a name="v100--initial-fab-release"></a>
+
+## v1.0.0
+
+- **Backup import** — Fixed a false conflict when restoring a backup to the same level. Matching files are skipped, missing files are restored and a conflicting file stops the whole import before any write. Per-volume grading defaults are preserved.
+- **备份导入**　修复同关卡回导误报。相同文件跳过，缺失文件补回，真实冲突会在写入前中止整次导入。保留各后期体积的调色默认值。
+
+- **LightShift** — The internal module, project data folders and documentation URLs retain the identifier `LookSnapshotBench`.
 
 - **Dual-Workbench Editor UI**: Unified **Look** and **Compare** tabs with instant **English / 中文 / Auto** UI switching.
 - **13 Built-In Lighting Moods**: Organized into 3 uniform 3-column pages by light and color with `0%–100%` strength blending and double-click to apply. The wide grid marks the applied preset while you browse. The local light list updates as lights are added or removed and when levels change.

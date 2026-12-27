@@ -1,4 +1,4 @@
-<img src="assets/icon.png" alt="LightShift" width="80" />
+<img src="https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/icon.png" alt="LightShift" width="80" />
 
 <a name="look-snapshot-bench--user-guide"></a>
 
@@ -10,7 +10,7 @@ Lighting Presets, A/B Compare & LUTs · velaturia · v1.0.0 · UE 5.8 / 5.9
 
 [Enable](#enable) · [Open](#open) · [Back up and import](#backup) · [FAQ](#faq) · [Restore limits](#scope)
 
-To use the [offline guide](Guide.html), open it in a browser after extracting the repository archive. Keep the Markdown files and the assets folder beside it. On GitHub, read the illustrated steps below.
+[Download the illustrated guide (ZIP)](https://github.com/velaturia/LookSnapshotBench-Docs/archive/refs/heads/main.zip) · Extract the archive and open [Guide.html](Guide.html) to view every step and screenshot offline. Keep the assets folder alongside it.
 
 This guide starts with LightShift installed in Unreal Editor on Win64. For a Fab installation, the engine version must match your project (5.8 or 5.9). Blueprint-only projects need a matching precompiled build. I1–I5 show how to enable LightShift. If it’s already enabled, start at 01.
 
@@ -25,23 +25,23 @@ Back up the project and save the current level (Ctrl+S). Saving a look, capturin
 
 **I1**　In the Level Editor, click **Edit** on the top menu bar. Look near the bottom of the menu for Plugins.
 
-![I1 · Edit](assets/stepI1.png)
+![I1 · Edit](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/stepI1.png)
 
 **I2**　Choose **Plugins**. The Plugins browser opens with a search field at the top.
 
-![I2 · Plugins](assets/stepI2.png)
+![I2 · Plugins](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/stepI2.png)
 
 **I3**　Type **LightShift** in the search field. Look for the sun and moon icon and the publisher velaturia.
 
-![I3 · LightShift](assets/stepI3.png)
+![I3 · LightShift](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/stepI3.png)
 
 **I4**　Tick the box to the left of **LightShift**. A restart prompt appears at the bottom. If already checked, skip to 01.
 
-![I4 · LightShift](assets/stepI4.png)
+![I4 · LightShift](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/stepI4.png)
 
 **I5**　With your work saved, click **Restart Now**. When Unreal Editor reopens, look for LightShift on the toolbar.
 
-![I5 · Restart Now](assets/stepI5.png)
+![I5 · Restart Now](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/stepI5.png)
 
 <a name="open"></a>
 <a name="2-quick-start-first-look--comparison-in-2-minutes"></a>
@@ -50,35 +50,35 @@ Back up the project and save the current level (Ctrl+S). Saving a look, capturin
 
 **01**　Click **LightShift** on the Level Editor toolbar. The dockable LightShift panel contains Look and Compare. If the panel is open, skip to 02.
 
-![01 · LightShift](assets/step01.png)
+![01 · LightShift](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step01.png)
 
 **01a**　If the toolbar button is hidden, click **Window** on the menu bar. The menu lists the available panels.
 
-![01a · Window](assets/step01a.png)
+![01a · Window](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step01a.png)
 
 **01b**　Choose **LightShift**. This opens the same panel as the toolbar button.
 
-![01b · LightShift](assets/step01b.png)
+![01b · LightShift](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step01b.png)
 
 **02**　Click the **…** beside **Check** at the top right. The workspace menu opens.
 
-![02 · Click the … beside Check at the top right](assets/step02.png)
+![02 · Click the … beside Check at the top right](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step02.png)
 
 **03**　To change the interface language, click **Language**. Each click cycles between Auto, English and Chinese. Auto follows the editor.
 
-![03 · Language](assets/step03.png)
+![03 · Language](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step03.png)
 
 **04**　Click **Check** to see the light, sky, atmosphere, fog and post-process actors in the loaded area. Actors in unloaded areas may appear missing.
 
-![04 · Check](assets/step04.png)
+![04 · Check](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step04.png)
 
 **04a**　Select only the missing actors you need. Four are missing in this example. The button below becomes available. If the scene is complete, skip to 06.
 
-![04a · Select only the missing actors you need](assets/step04a.png)
+![04a · Select only the missing actors you need](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step04a.png)
 
 **05**　Click **Add selected actors**. The checked actors are added to the current level as a single undoable edit.
 
-![05 · Add selected actors](assets/step05.png)
+![05 · Add selected actors](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step05.png)
 
 <a name="4-everyday-workflows"></a>
 
@@ -86,39 +86,39 @@ Back up the project and save the current level (Ctrl+S). Saving a look, capturin
 
 **06**　Click **Look** at the top. Its four tabs appear underneath.
 
-![06 · Look](assets/step06.png)
+![06 · Look](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step06.png)
 
 **07**　Click **Presets**. The lighting cards and page controls appear.
 
-![07 · Presets](assets/step07.png)
+![07 · Presets](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step07.png)
 
 **07a**　If you see just one preset, drag the left edge of the right dock to the left until you see the grid. Already in grid view? Go to 08.
 
-![07a · If you see just one preset, drag the left edge of the right do](assets/step07a.png)
+![07a · If you see just one preset, drag the left edge of the right do](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step07a.png)
 
 **08**　From page 1 of the wide grid, click **▶** to reach page 2. Look for **Sunset Haze**. In a narrow single-card layout the arrows step through individual presets.
 
-![08 · ▶](assets/step08.png)
+![08 · ▶](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step08.png)
 
 **09**　Double-click **Sunset Haze**. The viewport changes and a check appears on the applied card. A single click only selects by default.
 
-![09 · Sunset Haze](assets/step09.png)
+![09 · Sunset Haze](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step09.png)
 
 **10**　Drag **Preset strength**. The view blends from 0% to 100%. Release to apply, or press Esc during the drag to cancel. Golden Haze is the source label for Sunset Haze. Keep the same preset.
 
-![10 · Preset strength](assets/step10.png)
+![10 · Preset strength](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step10.png)
 
 **11**　Once exposure settles, click **Auto-fit**. It adjusts this view. Reapply resets the fit and manual tweaks at the current strength.
 
-![11 · Auto-fit](assets/step11.png)
+![11 · Auto-fit](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step11.png)
 
 **12**　Hold **Hold before** to see the pre-fit lighting. Release to return. Undo fit remains available until the next edit.
 
-![12 · Hold before](assets/step12.png)
+![12 · Hold before](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step12.png)
 
 **13**　Expand **Measurements & fine-tuning**. The 16-bin histogram and clipping readings appear. At reduced strength, blended readings are estimates.
 
-![13 · Measurements & fine-tuning](assets/step13.png)
+![13 · Measurements & fine-tuning](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step13.png)
 
 <a name="workflow-a-compare-two-lighting-moods-side-by-side-reference-vs-current"></a>
 
@@ -126,35 +126,35 @@ Back up the project and save the current level (Ctrl+S). Saving a look, capturin
 
 **14**　With the sunset applied, click **Set Reference** on the bottom bar. It changes to Hold Reference. To replace a previous reference, use Update Reference in the comparison menu.
 
-![14 · Set Reference](assets/step14.png)
+![14 · Set Reference](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step14.png)
 
 **15**　Click **▶** once more in the wide preset grid. Page 3 contains **Rainy Night**.
 
-![15 · ▶](assets/step15.png)
+![15 · ▶](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step15.png)
 
 **16**　Double-click **Rainy Night**. The current look changes while the sunset stays in the reference slot.
 
-![16 · Rainy Night](assets/step16.png)
+![16 · Rainy Night](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step16.png)
 
 **17**　Click the bottom **…** next to Split. The comparison menu includes **Split Left**.
 
-![17 · Click the bottom … next to Split](assets/step17.png)
+![17 · Click the bottom … next to Split](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step17.png)
 
 **18**　Under **Split Left**, choose **Reference**. The left image will use the saved sunset. The screenshot shows the menu before switching.
 
-![18 · Split Left](assets/step18.png)
+![18 · Split Left](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step18.png)
 
 **19**　Click **Split**. A vertical divider appears in the viewport.
 
-![19 · Split](assets/step19.png)
+![19 · Split](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step19.png)
 
 **20**　Drag the white handle. The left side shows your reference and the right side shows the current look.
 
-![20 · Drag the white handle](assets/step20.png)
+![20 · Drag the white handle](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step20.png)
 
 **21**　Click **Exit Split** above the viewport. The current view fills the viewport again.
 
-![21 · Exit Split](assets/step21.png)
+![21 · Exit Split](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step21.png)
 
 <a name="workflow-b-balance-lighting-across-multiple-camera-angles"></a>
 
@@ -162,35 +162,35 @@ Back up the project and save the current level (Ctrl+S). Saving a look, capturin
 
 **22**　In **Look**, click **Snapshots**. A name field and saved looks appear.
 
-![22 · Look](assets/step22.png)
+![22 · Look](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step22.png)
 
 **23**　Type a name such as **Rainy Night 01** into the name field. The next snapshot uses this name.
 
-![23 · Rainy Night 01](assets/step23.png)
+![23 · Rainy Night 01](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step23.png)
 
 **24**　Click **Save Look** in a saved level. This stores the lighting and camera pose. The button stays disabled for a new level until its first save (Ctrl+S).
 
-![24 · Save Look](assets/step24.png)
+![24 · Save Look](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step24.png)
 
 **24a**　Check the name of the new snapshot in the list. Repeat 23–24 at other angles to include more viewpoints in the fit.
 
-![24a · Check the name of the new snapshot in the list](assets/step24a.png)
+![24a · Check the name of the new snapshot in the list](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step24a.png)
 
 **25**　Return to **Presets**. The calibration controls are below the current preset.
 
-![25 · Presets](assets/step25.png)
+![25 · Presets](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step25.png)
 
 **26**　Click **Multi-view**. It evaluates the current camera and up to five recent distinct snapshot poses, six views in total at most. It leaves the saved snapshots intact. Film Rain Night is the source label for Rainy Night.
 
-![26 · Multi-view](assets/step26.png)
+![26 · Multi-view](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step26.png)
 
 **27**　For manual adjustments, click **Tune**. The panel shows direct controls for lighting, fog and exposure.
 
-![27 · Tune](assets/step27.png)
+![27 · Tune](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step27.png)
 
 **28**　Drag **Fog Density** to adjust the haze. Release to commit the change.
 
-![28 · Fog Density](assets/step28.png)
+![28 · Fog Density](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step28.png)
 
 <a name="workflow-c-hover-preview-film-colors--import-cube-luts"></a>
 
@@ -198,43 +198,43 @@ Back up the project and save the current level (Ctrl+S). Saving a look, capturin
 
 **29**　In **Look**, click **Color**. The film cards and target Post Process Volume appear.
 
-![29 · Look](assets/step29.png)
+![29 · Look](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step29.png)
 
 **30**　Hover over **Airy**. The viewport previews the grade. Moving off the card ends the preview.
 
-![30 · Airy](assets/step30.png)
+![30 · Airy](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step30.png)
 
 **31**　Click **Airy** to apply it. A film LUT applied to the level creates or reuses a texture asset.
 
-![31 · Airy](assets/step31.png)
+![31 · Airy](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step31.png)
 
 **32**　Drag **LUT strength**. The grade changes independently of the lighting preset strength.
 
-![32 · LUT strength](assets/step32.png)
+![32 · LUT strength](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step32.png)
 
 **33**　Check that **Lock** is highlighted. Leave it on to keep the grade and intensity when switching lighting. If prompted, Keep Locked Color retains your current grade.
 
-![33 · Lock](assets/step33.png)
+![33 · Lock](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step33.png)
 
 **34**　Click **Import .cube** to open the file picker. If you have no LUT of your own, skip to 35.
 
-![34 · Import .cube](assets/step34.png)
+![34 · Import .cube](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step34.png)
 
 **34a**　Select an SDR 3D **.cube** file. This example uses WarmCinema.cube. The selected name appears in the file name field.
 
-![34a · .cube](assets/step34a.png)
+![34a · .cube](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step34a.png)
 
 **34b**　Click **Open**. After import, a new card named after the file appears in Color. Importing alone leaves the viewport unchanged.
 
-![34b · Open](assets/step34b.png)
+![34b · Open](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step34b.png)
 
 **34c**　Click the new **WarmCinema** card to apply it in place of the previous grade. Applying it creates or reuses a LUT texture in your project.
 
-![34c · WarmCinema](assets/step34c.png)
+![34c · WarmCinema](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step34c.png)
 
 **34d**　Check for the teal selection border. **WarmCinema** has replaced Airy and the viewport on the left shows the result.
 
-![34d · WarmCinema](assets/step34d.png)
+![34d · WarmCinema](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step34d.png)
 
 <a name="workflow-d-locked-camera-versions-ab-curtain--contact-sheet-export"></a>
 
@@ -242,77 +242,77 @@ Back up the project and save the current level (Ctrl+S). Saving a look, capturin
 
 **35**　Click **Compare** at the top. The camera and gallery controls replace the lighting tools.
 
-![35 · Compare](assets/step35.png)
+![35 · Compare](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step35.png)
 
 **36**　Choose **Viewport**. The current level’s gallery appears.
 
-![36 · Viewport](assets/step36.png)
+![36 · Viewport](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step36.png)
 
 **37**　Click **+ Capture** in a saved level. A card stores the original image, camera and recorded scene state. The button stays disabled until the first level save (Ctrl+S).
 
-![37 · + Capture](assets/step37.png)
+![37 · + Capture](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step37.png)
 
 **38**　After a lighting or set change, click **+ Capture** again from the same angle. The block on the left was raised in this example. You now have V1 and V2.
 
-![38 · + Capture](assets/step38.png)
+![38 · + Capture](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step38.png)
 
 **39**　Click the gallery **…** alongside Ghost. This menu acts on the gallery, unlike the **…** on an individual card.
 
-![39 · Click the gallery … alongside Ghost](assets/step39.png)
+![39 · Click the gallery … alongside Ghost](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step39.png)
 
 **40**　Choose **Compare 2 Shots (A/B Curtain)**. The A/B Curtain tab opens with the two original images.
 
-![40 · Compare 2 Shots (A/B Curtain)](assets/step40.png)
+![40 · Compare 2 Shots (A/B Curtain)](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step40.png)
 
 **41**　Drag the center handle to inspect the same part of both shots. Left A and Right B identify the versions.
 
-![41 · Drag the center handle to inspect the same part of both shots](assets/step41.png)
+![41 · Drag the center handle to inspect the same part of both shots](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step41.png)
 
 **41a**　Close the **A/B Curtain** tab using its ×. Your Compare panel and gallery stay available.
 
-![41a · A/B Curtain](assets/step41a.png)
+![41a · A/B Curtain](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step41a.png)
 
 **42**　Back in the Compare panel, open the gallery **…** again. Export is under the curtain command.
 
-![42 · Back in the Compare panel, open the gallery … again](assets/step42.png)
+![42 · Back in the Compare panel, open the gallery … again](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step42.png)
 
 **43**　Choose **Export Contact Sheet**. The plugin writes a labeled PNG of the gallery.
 
-![43 · Export Contact Sheet](assets/step43.png)
+![43 · Export Contact Sheet](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step43.png)
 
 ## 7. Preview a restore
 
 **44**　On a version card, click **Restore Set Dressing**. The preview lists the affected scope before you confirm.
 
-![44 · Restore Set Dressing](assets/step44.png)
+![44 · Restore Set Dressing](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step44.png)
 
 **45**　If items were skipped, expand **Details**. Two actors are unmatched in this example. Restoring set dressing cannot recreate deleted actors.
 
-![45 · Details](assets/step45.png)
+![45 · Details](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step45.png)
 
 **46**　For this walkthrough, click **Cancel**. The preview closes and you keep your edits. The blue confirmation button would apply the recorded scope.
 
-![46 · Cancel](assets/step46.png)
+![46 · Cancel](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step46.png)
 
 **47**　Click **Look** to return to lighting controls. The comparison bar appears at the bottom.
 
-![47 · Look](assets/step47.png)
+![47 · Look](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step47.png)
 
 **48**　Click **…** beside Split. The menu contains the two lighting restore commands.
 
-![48 · Click … beside Split](assets/step48.png)
+![48 · Click … beside Split](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step48.png)
 
 **49**　Choose **Restore Original**. The preview shows the recorded opening lighting from your current camera.
 
-![49 · Restore Original](assets/step49.png)
+![49 · Restore Original](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step49.png)
 
 **50**　To keep new lights on, clear the **Also turn off…** option. The preview updates. In the example it is still checked, so the three new lights will turn off and remain in the level.
 
-![50 · Also turn off…](assets/step50.png)
+![50 · Also turn off…](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step50.png)
 
 **51**　Click **Restore Original** only if the preview looks right. The camera stays put and the opening lighting returns. The example has switch-off enabled. Cancel keeps your edits.
 
-![51 · Restore Original](assets/step51.png)
+![51 · Restore Original](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step51.png)
 
 <a name="backup"></a>
 
@@ -320,59 +320,59 @@ Back up the project and save the current level (Ctrl+S). Saving a look, capturin
 
 **52**　In a saved source level, open the upper-right **…** menu to see the backup tools. New levels must be saved first (Ctrl+S).
 
-![52 · In a saved source level, open the upper-right … menu to see th](assets/step52.png)
+![52 · In a saved source level, open the upper-right … menu to see th](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step52.png)
 
 **53**　Choose **Back up editable looks**. A folder picker opens for the destination.
 
-![53 · Back up editable looks](assets/step53.png)
+![53 · Back up editable looks](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step53.png)
 
 **53a**　Choose a writable folder outside `<Project>/Saved/LookSnapshotBench/`. The example uses **Backups**.
 
-![53a · Backups](assets/step53a.png)
+![53a · Backups](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step53a.png)
 
 **53b**　Click **Select Folder**. The plugin creates a new `LookBackup_<Map>_<ID>` subfolder here.
 
-![53b · Select Folder](assets/step53b.png)
+![53b · Select Folder](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step53b.png)
 
 **53c**　Note the **LookBackup_…** path in the completion message. This subfolder contains `LookBackup.json`. Keep the whole directory together when transferring it.
 
-![53c · LookBackup_…](assets/step53c.png)
+![53c · LookBackup_…](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step53c.png)
 
 **53d**　Click **Close** to return to the panel. The backup is already on disk.
 
-![53d · Close](assets/step53d.png)
+![53d · Close](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step53d.png)
 
 **53e**　Check that the backup folder contains **LookBackup.json**. Windows may hide the extension and show LookBackup. This example also contains Compare and Snapshots.
 
-![53e · LookBackup.json](assets/step53e.png)
+![53e · LookBackup.json](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step53e.png)
 
 **54**　In the saved destination level, open the upper-right **…**. A new level needs its first save (Ctrl+S) before import.
 
-![54 · In the saved destination level, open the upper-right …](assets/step54.png)
+![54 · In the saved destination level, open the upper-right …](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step54.png)
 
 **55**　Choose **Review and import backup**. The folder picker asks which backup to read.
 
-![55 · Review and import backup](assets/step55.png)
+![55 · Review and import backup](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step55.png)
 
 **55a**　Select the **LookBackup_…** subfolder that directly contains `LookBackup.json`. The parent Backups folder is one level too high.
 
-![55a · LookBackup_…](assets/step55a.png)
+![55a · LookBackup_…](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step55a.png)
 
 **55b**　Click **Select Folder**. The plugin verifies hashes, external assets and conflicts. Files that match after validation are skipped. Missing assets or conflicts stop the import. Follow just one of 55c, 55d or 55e below.
 
-![55b · Select Folder](assets/step55b.png)
+![55b · Select Folder](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step55b.png)
 
 **55c**　**Same level path** — Check the preview, then click **Import**. On the same level, LightShift skips identical files after validation and restores only missing files. Here it checks 3 external references, skips 5 identical files and restores 1 missing snapshot. The blue button cancels the import.
 
-![55c · Same level path](assets/step55c.png)
+![55c · Same level path](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step55c.png)
 
 **55d**　**Different level path** — Review the level mapping and unmatched actors. Click **Rebind and Import** only if it looks right. The two unmatched actors here cannot be recreated. A World Partition actor GUID mismatch stops the import.
 
-![55d · Different level path](assets/step55d.png)
+![55d · Different level path](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step55d.png)
 
 **55e**　**If a conflict appears**, click **Close**. Here a local exposure edit changed the scene record. The entire import stops before writing anything. Existing files remain untouched and the missing snapshot stays missing. Keep the local files. Back up the destination before checking the reported path.
 
-![55e · If a conflict appears](assets/step55e.png)
+![55e · If a conflict appears](https://cdn.jsdelivr.net/gh/velaturia/LookSnapshotBench-Docs@719e8c3a765778a59bca6f4b999e3fae802dab20/assets/step55e.png)
 
 The backup includes level snapshots, defaults, the level gallery, shared cameras and custom presets. Exported images, temporary references and external UE assets are excluded. Import only adds new files under `<Project>/Saved/LookSnapshotBench/`. Existing files and the open level remain unchanged.
 
